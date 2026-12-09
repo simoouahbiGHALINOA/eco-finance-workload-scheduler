@@ -1,30 +1,21 @@
 # eco-finance-workload-scheduler
 
-A bounded workload scheduler with deadline, priority, and dependency-aware selection.
+A deterministic scheduler for recurring portfolio operations jobs.
 
-## Domain
+## What it does
 
-This repository implements financial operations behavior around accounts and transaction records.
+The Rust `schedule` function validates job and portfolio identifiers, timestamps, duplicate IDs, and a positive capacity limit. It selects active jobs whose due epoch is at or before the supplied reference time, ordering them by earliest due time, descending priority, then job ID. It also reports how many due jobs were deferred, how many are waiting for a future time, and how many are inactive.
 
-## Run
+Supported task labels model position reconciliation, cash snapshot refresh, statement preparation, and import validation. The scheduler only plans operational jobs; it does not submit trades or move funds. Sample jobs are synthetic.
+
+## Run and validate
 
 ```powershell
 cargo run
-```
-
-## Validate
-
-```powershell
 cargo fmt --all -- --check
 cargo clippy --all-targets -- -D warnings
 cargo test --all-targets
 cargo build --all-targets
 ```
 
-## Architecture
-
-- Typed Rust domain model
-- Explicit error types
-- Deterministic selection or integrity logic
-- Unit tests
-- GitHub Actions CI
+See [architecture](docs/architecture.md) and the [project overview](docs/index.html).
