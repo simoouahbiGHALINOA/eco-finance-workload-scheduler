@@ -1,20 +1,29 @@
-use eco_finance_workload_scheduler::{Item, select};
+use eco_finance_workload_scheduler::{PortfolioJob, PortfolioTask, schedule};
 
 fn main() {
-    let items = [
-        Item {
-            id: "primary".into(),
-            priority: 5,
+    let jobs = [
+        PortfolioJob {
+            id: "sample-reconcile-01".into(),
+            portfolio_id: "sample-portfolio".into(),
+            task: PortfolioTask::ReconcilePositions,
+            due_epoch: 100,
+            priority: 3,
             active: true,
         },
-        Item {
-            id: "secondary".into(),
+        PortfolioJob {
+            id: "sample-statement-01".into(),
+            portfolio_id: "sample-portfolio".into(),
+            task: PortfolioTask::PrepareStatement,
+            due_epoch: 110,
             priority: 2,
             active: true,
         },
     ];
-    match select(&items, 1) {
-        Ok(selection) => println!("Financial operations: {:?}", selection.selected),
+    match schedule(&jobs, 2, 105) {
+        Ok(selection) => println!(
+            "Synthetic portfolio operations scheduled: {:?}; waiting={}",
+            selection.selected, selection.waiting
+        ),
         Err(error) => {
             eprintln!("selection failed: {error:?}");
             std::process::exit(1);
