@@ -73,3 +73,15 @@ for related projects and shared tooling.
 [Repository](https://github.com/simoouahbiGHALINOA/eco-finance-workload-scheduler) | [README](https://github.com/simoouahbiGHALINOA/eco-finance-workload-scheduler#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-finance-workload-scheduler/blob/main/LICENSE.md)
 
 </div>
+
+<!-- ECO-SYS PROFILE START -->
+## 🌿 Project and live website
+
+**Finance Workload Scheduler** - Due-aware deterministic planner for bounded financial close and reporting jobs.
+
+🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-finance-workload-scheduler/](https://simoouahbighalinoa.github.io/eco-finance-workload-scheduler/)
+
+🌍 This repository is part of ECO-SYS. Developers, researchers, educators, and community members are invited to explore the project, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+
+✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+<!-- ECO-SYS PROFILE END -->
